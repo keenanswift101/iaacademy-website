@@ -147,7 +147,7 @@ export default function BookATourPage() {
                   all enquiries, usually within a few hours.
                 </p>
                 <a
-                  href="https://wa.me/264XXXXXXXXX?text=Hi%21+I%27d+like+to+book+a+school+tour+at+IA+Academy."
+                  href="https://wa.me/264817296626?text=Hi%21+I%27d+like+to+book+a+school+tour+at+IA+Academy."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2"

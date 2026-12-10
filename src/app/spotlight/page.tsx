@@ -82,14 +82,22 @@ export default function SpotlightPage() {
         <h2 className="mb-2 text-2xl font-bold" style={{ color: "var(--color-on-surface)" }}>Know a student who deserves recognition?</h2>
         <p className="mb-6 text-base" style={{ color: "var(--color-on-surface-variant)" }}>Nominate a student for the next spotlight feature.</p>
         <Link
-          href="/contact"
+          href="/contact/sports"
           className="inline-flex h-12 items-center justify-center rounded-full px-8 text-sm font-semibold transition-transform hover:scale-105 focus-visible:ring-2"
           style={{ background: "var(--color-primary)", color: "var(--color-on-primary)" }}
         >
           Submit a nomination
         </Link>
         <p className="mt-4 text-sm" style={{ color: "var(--color-on-surface-variant)" }}>
-          Sports results and achievements can also be sent to{" "}
+          Other sports questions? Use our{" "}
+          <Link
+            href="/contact/sports"
+            className="font-semibold hover:underline focus-visible:ring-2"
+            style={{ color: "var(--color-primary)" }}
+          >
+            sports enquiry form
+          </Link>{" "}
+          or email{" "}
           <a
             href="mailto:sports@ia-academy.org"
             className="font-semibold hover:underline focus-visible:ring-2"

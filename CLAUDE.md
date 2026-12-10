@@ -62,7 +62,7 @@ Logo: `public/logo-trns.png` — gold ornamental crest, transparent background.
 
 ## Netlify Forms
 
-Four `"use client"` form components POST via `fetch` to `/netlify-forms.html`:
+Six `"use client"` form components POST via `fetch` to `/netlify-forms.html`:
 
 | Component | form-name |
 |---|---|
@@ -70,6 +70,8 @@ Four `"use client"` form components POST via `fetch` to `/netlify-forms.html`:
 | `EnrolmentEnquiryForm.tsx` | `enrolment-enquiry` |
 | `BookATourForm.tsx` | `book-a-tour` |
 | `RequestMeetingForm.tsx` | `request-meeting` |
+| `CvApplicationForm.tsx` | `cv-application` (multipart file upload, honeypot `bot-field`; Vacancies page) |
+| `SportsEnquiryForm.tsx` | `sports-enquiry` (honeypot `bot-field`; `/contact/sports`) |
 
 `netlify.toml` build command copies all of `public/` into `.next/` so Netlify can serve static assets:
 ```toml
@@ -217,3 +219,11 @@ If push fails with 403, run the above. `KeenanHusselmann` keeps becoming the act
 - Added images to notice board cards — featured banner image at top + scrollable thumbnail strip for all entries that have photos
 - Gallery: added Football and Events category filters (13 Events photos total)
 - `next.config.ts`: added `allowedDevOrigins: ["192.168.137.1"]` to suppress cross-origin HMR warning
+
+### December 2026
+- Added school domain emails (cPanel mailboxes forwarding to Gmail): `info@` (main contact: contact page, footer, home, Schema.org), `registrations@` (admissions page), `principal@` (vacancies), `sports@` (spotlight), `admin@`; all five listed in a department directory on the contact page
+- Forwarders: info@ and admin@ and registrations@ -> iaprimary1@gmail.com, principal@ -> iaprincipal9072@gmail.com, sports@ -> iasports9072@gmail.com
+- Vacancies CV form was dead (`action="#"`); replaced with `CvApplicationForm.tsx` posting to Netlify Forms as `cv-application` (verified live submission)
+- Netlify form notifications: the old site-wide one to iaprimary1@gmail.com showed "Unsubscribed" (nobody was being notified). Replaced with per-form notifications: `cv-application` -> principal@, `enrolment-enquiry` / `request-meeting` / `book-a-tour` -> registrations@, `contact-message` -> info@, `sports-enquiry` -> sports@. Since Nov 2026, non-team recipients must click Confirm in a Netlify email before any notification is delivered.
+- Added `/contact/sports` Sports Enquiries page with `SportsEnquiryForm.tsx`; Spotlight "Submit a nomination" now links there
+- Fixed Book a Tour page WhatsApp button (was placeholder `264XXXXXXXXX`)

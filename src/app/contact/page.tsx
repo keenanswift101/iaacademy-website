@@ -170,6 +170,16 @@ export default function ContactPage() {
                     </div>
                   ))}
                 </dl>
+                <p className="mt-4 text-sm" style={{ color: "var(--color-on-surface)" }}>
+                  Sports question?{" "}
+                  <a
+                    href="/contact/sports"
+                    className="font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2"
+                    style={{ color: "var(--color-primary)" }}
+                  >
+                    Use our sports enquiry form →
+                  </a>
+                </p>
               </div>
 
               {/* Book a Tour CTA */}
