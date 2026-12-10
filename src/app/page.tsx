@@ -495,8 +495,8 @@ export default function HomePage() {
               },
               {
                 label: "Email",
-                value: "iaprimary1@gmail.com",
-                href: "mailto:iaprimary1@gmail.com",
+                value: "info@ia-academy.org",
+                href: "mailto:info@ia-academy.org",
                 external: false,
                 accent: "#f0c040",
               },

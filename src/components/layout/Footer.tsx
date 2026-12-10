@@ -200,11 +200,11 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="mailto:iaprimary1@gmail.com"
+                href="mailto:info@ia-academy.org"
                 className="hover:underline transition-colors"
                 style={{ color: "#444" }}
               >
-                iaprimary1@gmail.com
+                info@ia-academy.org
               </a>
             </li>
             <li>Windhoek, Namibia</li>

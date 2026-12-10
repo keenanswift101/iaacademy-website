@@ -28,8 +28,8 @@ const contactMethods = [
       </svg>
     ),
     label: "Email",
-    value: "iaprimary1@gmail.com",
-    href: "mailto:iaprimary1@gmail.com",
+    value: "info@ia-academy.org",
+    href: "mailto:info@ia-academy.org",
     cta: "Send email",
   },
   {
@@ -44,6 +44,15 @@ const contactMethods = [
     href: "https://wa.me/264817296626?text=Hi%20IA%20Academy%2C%20I%27d%20like%20more%20information",
     cta: "Open chat",
   },
+];
+
+// Department mailboxes on the ia-academy.org cPanel host, each forwarded to the right person.
+const departmentEmails = [
+  { label: "General enquiries", email: "info@ia-academy.org" },
+  { label: "Admissions & registrations", email: "registrations@ia-academy.org" },
+  { label: "Principal", email: "principal@ia-academy.org" },
+  { label: "Sports", email: "sports@ia-academy.org" },
+  { label: "Administration & accounts", email: "admin@ia-academy.org" },
 ];
 
 export default function ContactPage() {
@@ -126,6 +135,41 @@ export default function ContactPage() {
                     </a>
                   </div>
                 ))}
+              </div>
+
+              {/* Department email directory */}
+              <div
+                className="rounded-2xl p-6"
+                style={{
+                  background: "rgba(255,255,255,0.70)",
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  border: "1px solid rgba(94,0,129,0.18)",
+                  boxShadow: "var(--shadow-ambient)",
+                }}
+              >
+                <h3
+                  className="font-bold text-base mb-3"
+                  style={{ color: "var(--color-primary)" }}
+                >
+                  Email the Right Department
+                </h3>
+                <dl className="space-y-3 text-sm" style={{ color: "var(--color-on-surface)" }}>
+                  {departmentEmails.map(({ label, email }) => (
+                    <div key={email} className="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+                      <dt className="font-medium">{label}</dt>
+                      <dd>
+                        <a
+                          href={`mailto:${email}`}
+                          className="hover:underline break-all focus-visible:outline-none focus-visible:ring-2"
+                          style={{ color: "var(--color-primary)" }}
+                        >
+                          {email}
+                        </a>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
 
               {/* Book a Tour CTA */}

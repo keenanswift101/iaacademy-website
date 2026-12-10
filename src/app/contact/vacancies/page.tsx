@@ -1,4 +1,5 @@
 import PageHero from "@/components/ui/PageHero";
+import CvApplicationForm from "@/components/forms/CvApplicationForm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -266,211 +267,19 @@ export default function VacanciesPage() {
               style={{ color: "var(--color-on-surface)" }}
             >
               No open position that fits? Apply anyway. We keep CVs on file and
-              reach out when the right role opens.
+              reach out when the right role opens. You can also email your CV
+              directly to{" "}
+              <a
+                href="mailto:principal@ia-academy.org"
+                className="font-semibold hover:underline focus-visible:ring-2"
+                style={{ color: "var(--color-primary)" }}
+              >
+                principal@ia-academy.org
+              </a>
+              .
             </p>
 
-            <form
-              className="space-y-4"
-              action="#"
-              method="POST"
-              encType="multipart/form-data"
-              noValidate
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    htmlFor="cv-name"
-                    className="block text-sm font-semibold mb-1"
-                    style={{ color: "var(--color-on-surface)" }}
-                  >
-                    Full Name <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="cv-name"
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    className="w-full rounded-xl px-4 py-3 text-sm border outline-none focus:ring-2"
-                    style={{
-                      borderColor: "rgba(94,0,129,0.20)",
-                      color: "var(--color-on-surface)",
-                    }}
-                    placeholder="Your full name"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="cv-position"
-                    className="block text-sm font-semibold mb-1"
-                    style={{ color: "var(--color-on-surface)" }}
-                  >
-                    Position Applying For <span aria-hidden="true">*</span>
-                  </label>
-                  <select
-                    id="cv-position"
-                    name="position"
-                    required
-                    className="w-full rounded-xl px-4 py-3 text-sm border outline-none focus:ring-2"
-                    style={{
-                      borderColor: "rgba(94,0,129,0.20)",
-                      color: "var(--color-on-surface)",
-                    }}
-                  >
-                    <option value="">Select role…</option>
-                    <option value="primary-teacher">Primary Phase Teacher (Grade R–3)</option>
-                    <option value="junior-primary-teacher">Junior Primary Teacher (Grade 4–7)</option>
-                    <option value="high-school-teacher">High School Teacher (Grade 8–12)</option>
-                    <option value="learning-support">Learning Support Specialist</option>
-                    <option value="admin">Administrative / Office Staff</option>
-                    <option value="aftercare">Aftercare Supervisor</option>
-                    <option value="other">Other / Speculative</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    htmlFor="cv-email"
-                    className="block text-sm font-semibold mb-1"
-                    style={{ color: "var(--color-on-surface)" }}
-                  >
-                    Email Address <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="cv-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    className="w-full rounded-xl px-4 py-3 text-sm border outline-none focus:ring-2"
-                    style={{
-                      borderColor: "rgba(94,0,129,0.20)",
-                      color: "var(--color-on-surface)",
-                    }}
-                    placeholder="you@example.com"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="cv-phone"
-                    className="block text-sm font-semibold mb-1"
-                    style={{ color: "var(--color-on-surface)" }}
-                  >
-                    Phone Number
-                  </label>
-                  <input
-                    id="cv-phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    className="w-full rounded-xl px-4 py-3 text-sm border outline-none focus:ring-2"
-                    style={{
-                      borderColor: "rgba(94,0,129,0.20)",
-                      color: "var(--color-on-surface)",
-                    }}
-                    placeholder="+264 XX XXX XXXX"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="cv-message"
-                  className="block text-sm font-semibold mb-1"
-                  style={{ color: "var(--color-on-surface)" }}
-                >
-                  Cover Letter / Message{" "}
-                  <span className="font-normal text-xs" style={{ color: "rgba(26,28,30,0.55)" }}>
-                    (optional but encouraged)
-                  </span>
-                </label>
-                <textarea
-                  id="cv-message"
-                  name="message"
-                  rows={4}
-                  className="w-full rounded-xl px-4 py-3 text-sm border outline-none focus:ring-2 resize-y"
-                  style={{
-                    borderColor: "rgba(94,0,129,0.20)",
-                    color: "var(--color-on-surface)",
-                  }}
-                  placeholder="Tell us a little about yourself, your experience with learners who have learning differences, and why IA Academy interests you."
-                />
-              </div>
-
-              {/* CV file upload */}
-              <div>
-                <label
-                  htmlFor="cv-file"
-                  className="block text-sm font-semibold mb-1"
-                  style={{ color: "var(--color-on-surface)" }}
-                >
-                  Upload CV <span aria-hidden="true">*</span>
-                  <span className="font-normal text-xs ml-1" style={{ color: "rgba(26,28,30,0.55)" }}>
-                    PDF or DOCX, max 5 MB
-                  </span>
-                </label>
-                <div
-                  className="rounded-xl border-2 border-dashed px-6 py-8 text-center cursor-pointer transition-colors"
-                  style={{ borderColor: "rgba(94,0,129,0.20)" }}
-                >
-                  <input
-                    id="cv-file"
-                    name="cv_file"
-                    type="file"
-                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                    required
-                    className="sr-only"
-                    aria-describedby="cv-file-hint"
-                  />
-                  <label
-                    htmlFor="cv-file"
-                    className="cursor-pointer flex flex-col items-center gap-2"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      className="w-8 h-8"
-                      style={{ color: "var(--color-primary)" }}
-                    >
-                      <path d="M12 16V4m0 0L8 8m4-4l4 4M4 20h16" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span
-                      className="text-sm font-semibold"
-                      style={{ color: "var(--color-primary)" }}
-                    >
-                      Click to upload your CV
-                    </span>
-                    <span
-                      id="cv-file-hint"
-                      className="text-xs"
-                      style={{ color: "rgba(26,28,30,0.55)" }}
-                    >
-                      PDF or DOCX only — maximum file size 5 MB
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-full font-semibold text-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2"
-                style={{
-                  background: "var(--color-primary)",
-                  color: "#ffffff",
-                }}
-              >
-                Submit Application
-              </button>
-              <p className="text-xs text-center" style={{ color: "rgba(26,28,30,0.55)" }}>
-                Your personal information is handled in accordance with
-                Namibia&apos;s data protection standards. We will not share
-                your details without your consent.
-              </p>
-            </form>
+            <CvApplicationForm />
           </div>
         </div>
       </section>

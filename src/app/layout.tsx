@@ -28,6 +28,7 @@ const schemaOrg = {
     addressLocality: "Windhoek",
     addressCountry: "NA",
   },
+  email: "info@ia-academy.org",
   areaServed: "Namibia",
   educationalLevel: ["Grade R", "Grade 1–12"],
   sameAs: [],

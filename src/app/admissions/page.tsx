@@ -72,6 +72,17 @@ export default function AdmissionsPage() {
               Book a Tour
             </Link>
           </div>
+
+          <p className="mt-6 text-center text-sm" style={{ color: "var(--color-on-surface-variant)" }}>
+            Prefer email? Write to our admissions team at{" "}
+            <a
+              href="mailto:registrations@ia-academy.org"
+              className="font-semibold hover:underline focus-visible:ring-2"
+              style={{ color: "var(--color-primary)" }}
+            >
+              registrations@ia-academy.org
+            </a>
+          </p>
         </div>
       </section>
 

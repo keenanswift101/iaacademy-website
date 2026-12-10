@@ -50,5 +50,17 @@
     <textarea name="message"></textarea>
   </form>
 
+  <!-- Vacancies: CV Application (file upload, so multipart) -->
+  <form name="cv-application" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+    <input type="hidden" name="form-name" value="cv-application" />
+    <input name="bot-field" />
+    <input type="text" name="name" />
+    <select name="position"></select>
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <textarea name="message"></textarea>
+    <input type="file" name="cv_file" />
+  </form>
+
 </body>
 </html>

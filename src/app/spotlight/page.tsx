@@ -88,6 +88,16 @@ export default function SpotlightPage() {
         >
           Submit a nomination
         </Link>
+        <p className="mt-4 text-sm" style={{ color: "var(--color-on-surface-variant)" }}>
+          Sports results and achievements can also be sent to{" "}
+          <a
+            href="mailto:sports@ia-academy.org"
+            className="font-semibold hover:underline focus-visible:ring-2"
+            style={{ color: "var(--color-primary)" }}
+          >
+            sports@ia-academy.org
+          </a>
+        </p>
       </section>
     </>
   );
